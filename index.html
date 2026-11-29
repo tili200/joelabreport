@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 7 Lab Report | Induction of Callus Somatic Embryogenesis of Haploid Plants</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-alt: #eef3f0;
+      --primary: #14532d;
+      --primary-mid: #166534;
+      --primary-light: #dcfce7;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --text: #18221d;
+      --text-muted: #4b5e54;
+      --border: #d5e0da;
+      --shadow: 0 4px 20px rgba(20, 83, 45, 0.06);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    /* Top Navigation */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary-mid);
+      display: inline-block;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      transition: all 0.18s ease;
+    }
+
+    nav.nav-links a:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-mid);
+    }
+
+    /* Main Container */
+    main.container {
+      max-width: 1140px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 2.25rem 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 780px;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .meta-item strong {
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    /* Cards & Sections */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.32rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--primary-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    ul.clean-list {
+      padding-left: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Annotation Callouts */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .concept-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary-mid);
+      padding: 1rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .concept-box h4 {
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .concept-box p {
+      font-size: 0.88rem;
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcfb;
+    }
+
+    .check-cell {
+      width: 44px;
+      text-align: center;
+    }
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Interactive Flowchart */
+    .flow-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 0.65rem 0.95rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .phase-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .step-card {
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.95rem;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .step-card:hover {
+      border-color: var(--primary-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.08);
+    }
+
+    .step-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .step-short {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .step-detail-panel {
+      margin-top: 1.25rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .step-detail-panel h4 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-detail-panel p {
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    /* Visual Diagram SVG Container */
+    .diagram-box {
+      margin-top: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fcfdfc;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    /* SOP Timeline */
+    .sop-list {
+      list-style: none;
+      counter-reset: sop-counter;
+    }
+
+    .sop-list li {
+      counter-increment: sop-counter;
+      position: relative;
+      padding-left: 2.6rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .sop-list li::before {
+      content: counter(sop-counter);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Editable Observation Inputs */
+    .obs-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .obs-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(20, 83, 45, 0.14);
+    }
+
+    .table-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2ebe6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    @media print {
+      header.topbar, .flow-hint, .table-actions, .btn-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        font-size: 11pt;
+      }
+      main.container {
+        margin: 0;
+        max-width: 100%;
+      }
+      section.card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>PLANT TISSUE CULTURE LAB REPORT</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#background">Background</a>
+        <a href="#materials">Materials</a>
+        <a href="#flowchart">Flowchart</a>
+        <a href="#procedure">Procedure</a>
+        <a href="#results">Data Tables</a>
+        <a href="#discussion">Discussion</a>
+      </nav>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-badge">Experiment 7 &bull; Plant Biotechnology &amp; Tissue Culture</div>
+      <h1>Induction of Callus Somatic Embryogenesis of Haploid Plants</h1>
+      <p class="hero-sub">
+        In vitro anther culture protocol utilizing male flower buds of papaya (<em>Carica papaya</em> L.) across three developmental stages to induce haploid embryogenic callus and regenerate haploid plantlets for sex determination and homozygous breeding.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>Student Name</span>
+          <strong>Chua Xiao Hui</strong>
+        </div>
+        <div class="meta-item">
+          <span>Matriculation / ID</span>
+          <strong>241283336</strong>
+        </div>
+        <div class="meta-item">
+          <span>Explant Source</span>
+          <strong>Male Papaya Flower Buds (Anthers)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Incubation Regime</span>
+          <strong>26–28&deg;C Dark (4–8 Wks) &rarr; Diffuse Light</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Objectives & Theoretical Background -->
+    <section id="background" class="card">
+      <div class="section-header">
+        <h2>1. Objectives &amp; Theoretical Background</h2>
+        <span class="section-tag">Introduction</span>
+      </div>
+
+      <h3>1.1 Experimental Objectives</h3>
+      <ul class="clean-list">
+        <li>To master aseptic isolation and excision of anthers from male flower buds of <em>Carica papaya</em> L. without damaging the microspore-bearing tissue.</li>
+        <li>To evaluate the influence of flower bud developmental stage (categorized into three bud lengths) and basal agar media formulations on haploid callus induction and somatic embryogenesis.</li>
+        <li>To induce androgenic haploid embryos (<em>n</em>) capable of developing into complete haploid plantlets for rapid homozygous line development and early sex determination.</li>
+      </ul>
+
+      <h3>1.2 Scientific Principles</h3>
+      <p>
+        <strong>Anther culture (androgenesis)</strong> is an in vitro technique in which immature pollen grains (microspores) enclosed within excised anthers are diverted from their normal gametophytic pathway toward a sporophytic developmental route. Under defined chemical and physical stimuli, individual haploid microspores undergo repeated mitotic divisions to form either unorganized <strong>embryogenic callus</strong> or direct <strong>haploid somatic embryos</strong>, bypassing gametic fusion.
+      </p>
+      <p>
+        In dioecious and trioecious crops such as papaya (<em>Carica papaya</em> L.), plant sex is governed by a primitive sex chromosome system (XX for female, XY for male, and XY<sup>h</sup> for hermaphrodite). Conventional seed propagation yields segregating populations whose sex cannot be morphologically distinguished until flowering, resulting in resource inefficiency in commercial orchards. Culturing anthers excised exclusively from <strong>male flower buds</strong> enables the regeneration of haploid plants carrying defined sex chromosomes, providing an invaluable model for studying sex determination and accelerating the creation of doubled-haploid (DH) breeding lines.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-box">
+          <h4>Somatic vs. Gametophytic Origin</h4>
+          <p>Unlike zygotic embryos formed via fertilization, somatic and androgenic embryos arise from non-zygotic cells ("other than embryo") to produce genetically uniform haploid embryos (<em>n</em>).</p>
+        </div>
+        <div class="concept-box">
+          <h4>Critical Microspore Window</h4>
+          <p>Bud length serves as a reliable external morphological marker for internal pollen maturity. Sorting buds into three size classes identifies the optimal late-uninucleate to early-binucleate microspore stage.</p>
+        </div>
+        <div class="concept-box">
+          <h4>Sex Determination Application</h4>
+          <p>Regenerating haploid plantlets from male papaya anthers supports cytological and molecular sex screening prior to field establishment and chromosome doubling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Materials, Reagents & Equipment -->
+    <section id="materials" class="card">
+      <div class="section-header">
+        <h2>2. Materials, Apparatus &amp; Culture Media</h2>
+        <span class="section-tag">Interactive Prep Checklist</span>
+      </div>
+      <p>Use the checkboxes below to verify laboratory readiness prior to beginning work inside the laminar airflow cabinet.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="check-cell">Ready</th>
+              <th>Category</th>
+              <th>Item / Reagent</th>
+              <th>Specifications &amp; Role in Protocol</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="check-cell"><input type="checkbox" checked /></td>
+              <td><strong>Plant Material</strong></td>
+              <td>Male papaya flower buds (<em>Carica papaya</em> L.)</td>
+              <td>Freshly harvested unopened staminate buds spanning small, medium, and large developmental lengths.</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" checked /></td>
+              <td><strong>Sterilant</strong></td>
+              <td>70% (v/v) Ethanol</td>
+              <td>Surface sterilization agent; buds are fully immersed for 2–3 minutes to eliminate epiphytic microbes.</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" /></td>
+              <td><strong>Rinse Solution</strong></td>
+              <td>Sterile distilled water</td>
+              <td>Optional post-alcohol rinse inside laminar hood if prolonged ethanol exposure risks tissue dehydration.</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" /></td>
+              <td><strong>Culture Media</strong></td>
+              <td>Provided agar induction media (MS-based)</td>
+              <td>Autoclaved Murashige &amp; Skoog (MS) basal medium solidified with agar (0.7–0.8% w/v), 3% sucrose, pH 5.7–5.8, supplemented with auxins (e.g., 2,4-D) and cytokinins (e.g., BAP/Kinetin).</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" /></td>
+              <td><strong>Aseptic Tools</strong></td>
+              <td>Fine-tipped forceps, dissecting needles &amp; scalpel</td>
+              <td>Flame-sterilized with 95% ethanol and bead sterilizer for excising buds, opening corollas, and detaching filaments.</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" /></td>
+              <td><strong>Glassware &amp; Labware</strong></td>
+              <td>Sterile glass beaker, sterile Petri dishes, ruler</td>
+              <td>Beaker for ethanol immersion; Petri dishes for draining alcohol, dissection, and agar plating; ruler for sorting 3 bud lengths.</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" /></td>
+              <td><strong>Sealing &amp; Labeling</strong></td>
+              <td>Parafilm M &amp; permanent laboratory marker</td>
+              <td>Parafilm seals Petri dish rims to prevent desiccation and airborne contamination; marker records bud developmental stage and media code.</td>
+            </tr>
+            <tr>
+              <td class="check-cell"><input type="checkbox" /></td>
+              <td><strong>Equipment</strong></td>
+              <td>Laminar airflow cabinet, stereomicroscope, growth chamber</td>
+              <td>Laminar hood ensures sterility; stereomicroscope aids clean filament removal; incubator maintains 26–28&deg;C in darkness followed by diffuse light.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 12-Step Process Flowchart -->
+    <section id="flowchart" class="card">
+      <div class="section-header">
+        <h2>3. Experimental Process Flowchart (12 Steps)</h2>
+        <span class="section-tag">Interactive Diagram</span>
+      </div>
+
+      <div class="flow-hint">
+        <strong>Interactive Guide:</strong> Click on any step card below to inspect its technical rationale and critical control points.
+      </div>
+
+      <!-- Botanical Morphological Reference SVG -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 195" width="100%" height="auto" style="max-width: 780px;" role="img" aria-label="Diagram of Papaya Bud Sorting, Anther Excision, and Culture Progression">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#14532d" />
+            </marker>
+          </defs>
+
+          <!-- Stage 1 Box: Bud Sorting -->
+          <rect x="10" y="15" width="230" height="165" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+          <text x="125" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">1. Sort Male Buds (3 Stages)</text>
+          <!-- Small Bud -->
+          <ellipse cx="62" cy="112" rx="9" ry="18" fill="#4ade80" stroke="#166534" stroke-width="1.5" />
+          <line x1="62" y1="130" x2="62" y2="145" stroke="#166534" stroke-width="2" />
+          <text x="62" y="163" text-anchor="middle" font-size="10.5" fill="#18221d">Stage I (S)</text>
+          <!-- Medium Bud -->
+          <ellipse cx="125" cy="105" rx="12" ry="25" fill="#22c55e" stroke="#166534" stroke-width="1.5" />
+          <line x1="125" y1="130" x2="125" y2="148" stroke="#166534" stroke-width="2" />
+          <text x="125" y="163" text-anchor="middle" font-size="10.5" fill="#18221d">Stage II (M)</text>
+          <!-- Large Bud -->
+          <ellipse cx="188" cy="98" rx="15" ry="32" fill="#16a34a" stroke="#14532d" stroke-width="1.5" />
+          <line x1="188" y1="130" x2="188" y2="150" stroke="#14532d" stroke-width="2" />
+          <text x="188" y="163" text-anchor="middle" font-size="10.5" fill="#18221d">Stage III (L)</text>
+
+          <line x1="246" y1="98" x2="282" y2="98" stroke="#14532d" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Stage 2 Box: Anther & Filament Separation -->
+          <rect x="290" y="15" width="235" height="165" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5" />
+          <text x="407" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">2. Excise Anther &amp; Cut Filament</text>
+          <!-- Intact Stamen -->
+          <ellipse cx="355" cy="82" rx="11" ry="20" fill="#facc15" stroke="#854d0e" stroke-width="1.5" />
+          <line x1="355" y1="102" x2="355" y2="144" stroke="#65a30d" stroke-width="2.5" />
+          <text x="355" y="163" text-anchor="middle" font-size="10.5" fill="#18221d">Intact Stamen</text>
+          <!-- Scissor / Cut indicator -->
+          <line x1="382" y1="105" x2="412" y2="105" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2" />
+          <text x="397" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Cut</text>
+          <!-- Isolated Anther -->
+          <ellipse cx="458" cy="82" rx="11" ry="20" fill="#eab308" stroke="#854d0e" stroke-width="1.5" />
+          <line x1="458" y1="118" x2="458" y2="144" stroke="#9ca3af" stroke-width="2" stroke-dasharray="2,2" />
+          <text x="458" y="163" text-anchor="middle" font-size="10.5" fill="#18221d">Anther Only (n)</text>
+
+          <line x1="531" y1="98" x2="567" y2="98" stroke="#14532d" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Stage 3 Box: Agar Culture & Incubation -->
+          <rect x="575" y="15" width="235" height="165" rx="10" fill="#fefce8" stroke="#fde047" stroke-width="1.5" />
+          <text x="692" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">3. Agar Culture &amp; Induction</text>
+          <!-- Petri Dish -->
+          <ellipse cx="692" cy="108" rx="68" ry="24" fill="#dcfce7" stroke="#166534" stroke-width="1.8" />
+          <ellipse cx="692" cy="102" rx="68" ry="24" fill="none" stroke="#166534" stroke-width="1.2" />
+          <!-- Cultured Anthers -->
+          <ellipse cx="662" cy="102" rx="7" ry="4" fill="#eab308" stroke="#854d0e" stroke-width="1" />
+          <ellipse cx="692" cy="96" rx="7" ry="4" fill="#eab308" stroke="#854d0e" stroke-width="1" />
+          <ellipse cx="722" cy="104" rx="7" ry="4" fill="#eab308" stroke="#854d0e" stroke-width="1" />
+          <ellipse cx="680" cy="112" rx="7" ry="4" fill="#eab308" stroke="#854d0e" stroke-width="1" />
+          <ellipse cx="708" cy="113" rx="7" ry="4" fill="#eab308" stroke="#854d0e" stroke-width="1" />
+          <text x="692" y="148" text-anchor="middle" font-size="10.5" fill="#18221d">Parafilm Sealed &bull; 26–28&deg;C</text>
+          <text x="692" y="163" text-anchor="middle" font-size="10.5" fill="#18221d">Dark (4–8 Wks) &rarr; Diffuse Light</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Schematic representation of papaya male flower bud staging, filament excision, and aseptic anther inoculation.</div>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase-label">Phase I: Explant Collection, Staging &amp; Surface Sterilization</div>
+      <div class="flow-grid">
+        <div class="step-card active" data-step="1">
+          <div class="step-top"><span class="step-num">1</span><span class="step-badge">Collection</span></div>
+          <div class="step-title">Cut Off Male Flower Buds</div>
+          <div class="step-short">Harvest healthy, unopened staminate buds from male papaya flowers.</div>
+        </div>
+        <div class="step-card" data-step="2">
+          <div class="step-top"><span class="step-num">2</span><span class="step-badge">Staging</span></div>
+          <div class="step-title">Sort Buds into 3 Stages</div>
+          <div class="step-short">Classify buds into 3 developmental stages based on bud length.</div>
+        </div>
+        <div class="step-card" data-step="3">
+          <div class="step-top"><span class="step-num">3</span><span class="step-badge">Sterilization</span></div>
+          <div class="step-title">70% Ethanol Immersion</div>
+          <div class="step-short">Surface sterilize in 70% ethanol for 2–3 mins (ensure full immersion).</div>
+        </div>
+        <div class="step-card" data-step="4">
+          <div class="step-top"><span class="step-num">4</span><span class="step-badge">Preparation</span></div>
+          <div class="step-title">Drain Off Excess Alcohol</div>
+          <div class="step-short">Transfer buds to a sterile Petri dish and decant residual ethanol.</div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-label">Phase II: Aseptic Dissection, Inoculation &amp; Sealing</div>
+      <div class="flow-grid">
+        <div class="step-card" data-step="5">
+          <div class="step-top"><span class="step-num">5</span><span class="step-badge">Excision</span></div>
+          <div class="step-title">Aseptically Excise Anthers</div>
+          <div class="step-short">Open sterilized flower buds inside the laminar hood and extract anthers.</div>
+        </div>
+        <div class="step-card" data-step="6">
+          <div class="step-top"><span class="step-num">6</span><span class="step-badge">Purity Control</span></div>
+          <div class="step-title">Remove Filaments</div>
+          <div class="step-short">Detach filaments completely from each anther prior to plating.</div>
+        </div>
+        <div class="step-card" data-step="7">
+          <div class="step-top"><span class="step-num">7</span><span class="step-badge">Inoculation</span></div>
+          <div class="step-title">Culture Anthers on Agar</div>
+          <div class="step-short">Place excised anthers gently onto the surface of provided agar media.</div>
+        </div>
+        <div class="step-card" data-step="8">
+          <div class="step-top"><span class="step-num">8</span><span class="step-badge">Traceability</span></div>
+          <div class="step-title">Label Developmental Stage</div>
+          <div class="step-short">Mark bud stage (Stage I, II, or III), media type, and date on each dish.</div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-label">Phase III: Incubation, Photoperiod Shift &amp; Data Recording</div>
+      <div class="flow-grid">
+        <div class="step-card" data-step="9">
+          <div class="step-top"><span class="step-num">9</span><span class="step-badge">Containment</span></div>
+          <div class="step-title">Seal Dishes with Parafilm</div>
+          <div class="step-short">Wrap Petri dish edges tightly with Parafilm to maintain sterility.</div>
+        </div>
+        <div class="step-card" data-step="10">
+          <div class="step-top"><span class="step-num">10</span><span class="step-badge">Dark Induction</span></div>
+          <div class="step-title">Incubate in Dark (26–28&deg;C)</div>
+          <div class="step-short">Maintain in darkness at 26–28&deg;C for 4–8 weeks until small plants emerge.</div>
+        </div>
+        <div class="step-card" data-step="11">
+          <div class="step-top"><span class="step-num">11</span><span class="step-badge">Light Shift</span></div>
+          <div class="step-title">Transfer to Diffuse Light</div>
+          <div class="step-short">Move emerging embryoids/plantlets to diffuse light for greening.</div>
+        </div>
+        <div class="step-card" data-step="12">
+          <div class="step-top"><span class="step-num">12</span><span class="step-badge">Evaluation</span></div>
+          <div class="step-title">Record Results in Table Form</div>
+          <div class="step-short">Tabulate callus induction, embryogenesis, and contamination rates.</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Step Detail Box -->
+      <div id="stepDetailBox" class="step-detail-panel">
+        <h4 id="detailTitle">Step 1: Cut Off Male Flower Buds</h4>
+        <p id="detailDesc">Select fresh, unopened male flower buds from healthy donor papaya plants. Unopened buds ensure the anther walls remain intact and free from airborne fungal spores or foreign pollen contamination.</p>
+        <p id="detailTip"><strong>Critical Control Point:</strong> Confirm staminate (male) floral morphology before excision so every cultured microspore carries the intended parental sex chromosome complement.</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Detailed Standard Operating Procedure -->
+    <section id="procedure" class="card">
+      <div class="section-header">
+        <h2>4. Detailed Laboratory Procedure</h2>
+        <span class="section-tag">Step-by-Step Protocol</span>
+      </div>
+      <ol class="sop-list">
+        <li><strong>Explant Harvesting:</strong> Excise fresh, closed male flower buds from donor <em>Carica papaya</em> inflorescences using clean secateurs or a scalpel, retaining a short pedicel stub for handling.</li>
+        <li><strong>Morphological Staging:</strong> Measure bud length from base to tip and sort the buds into three distinct developmental groups (Stage I: small buds; Stage II: medium buds; Stage III: large buds) corresponding to progressive microspore maturation.</li>
+        <li><strong>Surface Sterilization:</strong> Transfer each sorted batch into a clean glass beaker containing 70% (v/v) ethanol. Submerge the buds completely for 2 to 3 minutes with gentle agitation to displace trapped air bubbles along the calyx and corolla ridges.</li>
+        <li><strong>Alcohol Decanting:</strong> Inside a pre-sanitized laminar airflow cabinet, pour off the 70% ethanol and place the sterilized buds onto a sterile Petri dish lined with sterile filter paper to drain and evaporate residual alcohol.</li>
+        <li><strong>Aseptic Anther Excision:</strong> Using flame-sterilized fine forceps and a dissecting needle, carefully peel back the petals of each bud to expose the stamens and excise the anthers without crushing the anther locules.</li>
+        <li><strong>Filament Removal:</strong> Sever and discard the attached filament cleanly at the connective base of every anther. Removing somatic filament tissue prevents diploid (2<em>n</em>) callus proliferation from outcompeting haploid (<em>n</em>) microspore-derived embryos.</li>
+        <li><strong>Media Inoculation:</strong> Gently place 5 to 10 intact, filament-free anthers horizontally onto the surface of the designated agar induction medium inside a sterile Petri dish, ensuring good contact without submerging the explants.</li>
+        <li><strong>Labeling:</strong> Clearly label the bottom of each Petri dish with the bud developmental stage (Stage I, II, or III), media formulation code, date of culture, and student initials.</li>
+        <li><strong>Sealing:</strong> Wrap the perimeter of each Petri dish with two overlapping strips of Parafilm to prevent moisture loss and microbial ingress during long-term incubation.</li>
+        <li><strong>Dark Incubation:</strong> Place sealed dishes in a growth chamber maintained in complete darkness at 26–28&deg;C for 4 to 8 weeks. Inspect weekly for swelling anthers, embryogenic callus formation, or emergence of somatic embryos and small plantlets.</li>
+        <li><strong>Transition to Diffuse Light:</strong> Once somatic embryos germinate or small shoots emerge, transfer the cultures to low-intensity diffuse light (16-hour photoperiod) at 26–28&deg;C to stimulate chlorophyll biosynthesis and photosynthetic competence.</li>
+        <li><strong>Data Tabulation:</strong> Score all replicates across bud stages and media treatments and record quantitative and qualitative observations systematically in the structured tables below.</li>
+      </ol>
+    </section>
+
+    <!-- Section 5: Observation & Results Tables -->
+    <section id="results" class="card">
+      <div class="section-header">
+        <h2>5. Experimental Observation &amp; Data Recording Tables</h2>
+        <span class="section-tag">Editable Lab Sheet</span>
+      </div>
+      <p>Enter your experimental measurements directly into the fields below. Values are preserved when printing or exporting to PDF.</p>
+
+      <h3>Table 1: Effect of Papaya Bud Developmental Stage on Anther Callus &amp; Somatic Embryo Induction</h3>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Bud Stage</th>
+              <th>Bud Length Range (mm)</th>
+              <th>Media Code</th>
+              <th>Total Anthers Cultured</th>
+              <th>Contaminated (%)</th>
+              <th>Callus Induction (%)</th>
+              <th>Embryo / Plantlet Emergence (%)</th>
+              <th>Morphological Observations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stage I (Small)</strong></td>
+              <td><input class="obs-input" type="text" placeholder="e.g., 4–6 mm" /></td>
+              <td><input class="obs-input" type="text" placeholder="M1" /></td>
+              <td><input class="obs-input" type="number" placeholder="20" /></td>
+              <td><input class="obs-input" type="text" placeholder="0%" /></td>
+              <td><input class="obs-input" type="text" placeholder="%" /></td>
+              <td><input class="obs-input" type="text" placeholder="%" /></td>
+              <td><input class="obs-input" type="text" placeholder="Color, friability, swelling..." /></td>
+            </tr>
+            <tr>
+              <td><strong>Stage II (Medium)</strong></td>
+              <td><input class="obs-input" type="text" placeholder="e.g., 7–10 mm" /></td>
+              <td><input class="obs-input" type="text" placeholder="M1" /></td>
+              <td><input class="obs-input" type="number" placeholder="20" /></td>
+              <td><input class="obs-input" type="text" placeholder="0%" /></td>
+              <td><input class="obs-input" type="text" placeholder="%" /></td>
+              <td><input class="obs-input" type="text" placeholder="%" /></td>
+              <td><input class="obs-input" type="text" placeholder="Creamy embryogenic callus..." /></td>
+            </tr>
+            <tr>
+              <td><strong>Stage III (Large)</strong></td>
+              <td><input class="obs-input" type="text" placeholder="e.g., 11–14 mm" /></td>
+              <td><input class="obs-input" type="text" placeholder="M1" /></td>
+              <td><input class="obs-input" type="number" placeholder="20" /></td>
+              <td><input class="obs-input" type="text" placeholder="0%" /></td>
+              <td><input class="obs-input" type="text" placeholder="%" /></td>
+              <td><input class="obs-input" type="text" placeholder="%" /></td>
+              <td><input class="obs-input" type="text" placeholder="Browning / mature pollen..." /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Table 2: Chronological Progression Log (Weeks 1–8)</h3>
+      <div class="table-wrap">
+        <table id="weeklyTable">
+          <thead>
+            <tr>
+              <th>Incubation Period</th>
+              <th>Light Condition</th>
+              <th>Stage I Response</th>
+              <th>Stage II Response</th>
+              <th>Stage III Response</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Week 1–2</strong></td>
+              <td>Dark (26–28&deg;C)</td>
+              <td><input class="obs-input" type="text" placeholder="Anther swelling / initial response" /></td>
+              <td><input class="obs-input" type="text" placeholder="Anther swelling / initial response" /></td>
+              <td><input class="obs-input" type="text" placeholder="Anther swelling / initial response" /></td>
+            </tr>
+            <tr>
+              <td><strong>Week 3–4</strong></td>
+              <td>Dark (26–28&deg;C)</td>
+              <td><input class="obs-input" type="text" placeholder="Callus initiation" /></td>
+              <td><input class="obs-input" type="text" placeholder="Callus / globular embryoids" /></td>
+              <td><input class="obs-input" type="text" placeholder="Senescence or minimal callus" /></td>
+            </tr>
+            <tr>
+              <td><strong>Week 5–6</strong></td>
+              <td>Dark &rarr; Diffuse Light</td>
+              <td><input class="obs-input" type="text" placeholder="Proliferation status" /></td>
+              <td><input class="obs-input" type="text" placeholder="Heart / torpedo stage embryos" /></td>
+              <td><input class="obs-input" type="text" placeholder="Proliferation status" /></td>
+            </tr>
+            <tr>
+              <td><strong>Week 7–8</strong></td>
+              <td>Diffuse Light (26–28&deg;C)</td>
+              <td><input class="obs-input" type="text" placeholder="Plantlet regeneration" /></td>
+              <td><input class="obs-input" type="text" placeholder="Green cotyledonary plantlets" /></td>
+              <td><input class="obs-input" type="text" placeholder="Plantlet regeneration" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-actions">
+        <button class="btn-secondary" onclick="clearInputs()">Clear Entered Data</button>
+        <button class="btn-print" onclick="window.print()">Print Report with Data</button>
+      </div>
+    </section>
+
+    <!-- Section 6: Discussion & Conclusion -->
+    <section id="discussion" class="card">
+      <div class="section-header">
+        <h2>6. Discussion, Precautions &amp; Conclusion</h2>
+        <span class="section-tag">Analysis</span>
+      </div>
+
+      <h3>6.1 Key Analytical Discussion Points</h3>
+      <ul class="clean-list">
+        <li><strong>Influence of Bud Developmental Stage:</strong> Androgenic responsiveness depends heavily on the cytological stage of microspores at the time of excision. Medium-sized buds (Stage II) typically house microspores at the late-uninucleate to early-binucleate phase, which exhibit maximum developmental plasticity. Overly young buds (Stage I) often suffer high mortality due to delicate anther walls, whereas mature buds (Stage III) contain starch-committed pollen grains that resist reprogramming into embryogenic callus.</li>
+        <li><strong>Importance of Filament Removal:</strong> The filament is maternal sporophytic tissue possessing a diploid (2<em>n</em>) chromosome number. Leaving even small filament remnants attached to the anther frequently stimulates rapid diploid somatic callus growth, masking true haploid (<em>n</em>) microspore embryogenesis and necessitating subsequent ploidy verification (via flow cytometry or root-tip chromosome counts).</li>
+        <li><strong>Role of Dark Incubation and Diffuse Light Shift:</strong> Initial incubation in darkness at 26–28&deg;C minimizes light-induced oxidation of phenolic exudates, stabilizes endogenous auxins, and promotes dedifferentiation of microspores into friable, pale-yellow embryogenic callus. Transferring emerging structures to diffuse light triggers chloroplast development, photomorphogenesis, and bipolar shoot-root elongation while avoiding photo-oxidative stress.</li>
+        <li><strong>Significance in Papaya Breeding:</strong> Regenerated haploid plantlets display recessive alleles immediately and, following colchicine-induced chromosome doubling, yield 100% homozygous doubled-haploid (DH) lines in a single generation. Furthermore, sex-linked DNA markers can screen haploid regenerants early to select desired sex genotypes.</li>
+      </ul>
+
+      <h3>6.2 Essential Aseptic &amp; Technical Precautions</h3>
+      <ul class="clean-list">
+        <li>Do not exceed 2–3 minutes of immersion in 70% ethanol, as prolonged alcohol penetration dehydrates and kills internal microspores.</li>
+        <li>Allow sterilized buds to drain thoroughly before excision so trace ethanol does not drip onto the agar medium or cause tissue necrosis.</li>
+        <li>Handle anthers delicately by the cut connective zone rather than squeezing the anther sacs, preventing mechanical rupture of the tapetum and microspores.</li>
+      </ul>
+
+      <h3>6.3 Conclusion</h3>
+      <p>
+        In vitro culture of filament-free anthers excised from staged male <em>Carica papaya</em> flower buds provides a reliable pathway for inducing haploid embryogenic callus and regenerating haploid plantlets. Combining strict surface sterilization (70% ethanol for 2–3 minutes), precise bud length selection, dark induction at 26–28&deg;C for 4–8 weeks, and timely transfer to diffuse light establishes an effective protocol for androgenic haploid production and sex determination studies.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Prepared for <strong>Chua Xiao Hui (241283336)</strong> &bull; Experiment 7: Induction of Callus Somatic Embryogenesis of Haploid Plants
+  </footer>
+
+  <script>
+    const stepDetails = {
+      1: {
+        title: "Step 1: Cut Off Male Flower Buds",
+        desc: "Harvest fresh, unopened staminate (male) flower buds from healthy Carica papaya donor plants. Selecting closed buds guarantees that the anthers remain shielded from environmental microbes and cross-pollen contamination.",
+        tip: "Critical Control Point: Verify male floral morphology prior to excision so the cultured microspores reflect the target sex chromosome composition."
+      },
+      2: {
+        title: "Step 2: Sort Buds into 3 Developmental Stages Based on Bud Length",
+        desc: "Measure and group buds into three size classes (small, medium, and large). External bud length correlates closely with internal microspore meiosis and mitosis stages.",
+        tip: "Critical Control Point: Buds containing late-uninucleate to early-binucleate microspores yield the highest androgenic embryogenesis frequency."
+      },
+      3: {
+        title: "Step 3: Surface Sterilize Buds in 70% Ethanol for 2–3 Minutes",
+        desc: "Submerge the sorted buds completely in 70% (v/v) ethanol inside a glass beaker for 2 to 3 minutes, swirling gently to ensure full contact with all sepal and petal surfaces.",
+        tip: "Critical Control Point: Strictly limit immersion to 2–3 minutes; extended ethanol exposure penetrates the bud wall and damages microspore viability."
+      },
+      4: {
+        title: "Step 4: Drain Off Excess Alcohol",
+        desc: "Inside a laminar airflow cabinet, decant the 70% ethanol and transfer the buds onto a sterile Petri dish so excess alcohol drains and evaporates completely before dissection.",
+        tip: "Critical Control Point: Ensure buds are free of pooling ethanol before cutting to avoid chemical burn to exposed anthers."
+      },
+      5: {
+        title: "Step 5: Aseptically Excise the Anthers from Each Bud",
+        desc: "Using flame-sterilized fine forceps and a dissecting needle, split open the sterilized bud corolla and carefully lift out the anthers.",
+        tip: "Critical Control Point: Grasp the stamen by the filament base rather than squeezing the pollen sacs to keep the anther wall intact."
+      },
+      6: {
+        title: "Step 6: Remove Filaments",
+        desc: "Sever and discard the filament cleanly from every excised anther prior to placing the anther onto the culture medium.",
+        tip: "Critical Control Point: Filaments are diploid (2n) maternal tissue; removing them prevents diploid somatic callus from overgrowing haploid (n) microspore embryos."
+      },
+      7: {
+        title: "Step 7: Culture the Anther on Provided Agar Media",
+        desc: "Place the filament-free anthers flat onto the surface of the solidified nutrient agar medium in a sterile Petri dish.",
+        tip: "Critical Control Point: Maintain gentle surface contact without burying the anthers deep into the agar, which restricts oxygen exchange."
+      },
+      8: {
+        title: "Step 8: Label the Bud Developmental Stage on Each Petri Dish",
+        desc: "Record the bud developmental stage (Stage I, II, or III), media formulation code, date of inoculation, and student ID on the base of every dish.",
+        tip: "Critical Control Point: Label the bottom dish rather than the lid so identification is never lost if lids are rotated during inspection."
+      },
+      9: {
+        title: "Step 9: Seal the Petri Dishes with Parafilm",
+        desc: "Stretch Parafilm cleanly around the junction between the Petri dish base and lid to create a breathable yet contamination-proof seal.",
+        tip: "Critical Control Point: Proper sealing prevents agar desiccation over the 4 to 8 week incubation window while blocking fungal spores."
+      },
+      10: {
+        title: "Step 10: Incubate in Dark at 26–28°C for 4–8 Weeks",
+        desc: "Store sealed Petri dishes in a dark temperature-controlled incubator at 26–28°C for 4 to 8 weeks until embryogenic callus and small plantlets emerge.",
+        tip: "Critical Control Point: Darkness prevents phenolic browning and promotes microspore dedifferentiation into pro-embryogenic masses."
+      },
+      11: {
+        title: "Step 11: Transfer to Diffuse Light",
+        desc: "Once somatic embryos germinate or small shoots appear, relocate the cultures to diffuse light to initiate chlorophyll synthesis and autotrophic growth.",
+        tip: "Critical Control Point: Use diffuse rather than intense direct light initially to avoid photo-bleaching tender emerging plantlets."
+      },
+      12: {
+        title: "Step 12: Record Results in Table Form",
+        desc: "Evaluate all Petri dishes across the three bud stages and tabulate contamination rates, callus induction percentages, and haploid plantlet regeneration.",
+        tip: "Critical Control Point: Compare responsiveness across Stage I, II, and III to identify the optimal bud length for papaya anther culture."
+      }
+    };
+
+    const cards = document.querySelectorAll(".step-card");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailTip = document.getElementById("detailTip");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        const stepId = card.getAttribute("data-step");
+        const info = stepDetails[stepId];
+        detailTitle.textContent = info.title;
+        detailDesc.textContent = info.desc;
+        detailTip.innerHTML = "<strong>" + info.tip.split(":")[0] + ":</strong>" + info.tip.slice(info.tip.indexOf(":") + 1);
+      });
+    });
+
+    function clearInputs() {
+      document.querySelectorAll(".obs-input").forEach(input => {
+        input.value = "";
+      });
+    }
+  </script>
+</body>
+</html>
